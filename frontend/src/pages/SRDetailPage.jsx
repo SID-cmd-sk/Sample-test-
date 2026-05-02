@@ -1,6 +1,6 @@
 // frontend/src/pages/SRDetailPage.jsx
 import { useState } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { srApi, activitiesApi } from '../api/index.js';
 import { useAuth } from '../store/AuthContext.jsx';
@@ -9,7 +9,7 @@ import toast from 'react-hot-toast';
 import {
   ArrowLeft, CheckCircle, Plus, Loader2, Mail,
   Clock, User, Phone, Building, AlertTriangle,
-  ChevronDown, ChevronUp, Edit, Trash2, X
+  Edit, Trash2, X
 } from 'lucide-react';
 
 const StatusBadge = ({ status }) => {
@@ -180,7 +180,6 @@ const EmailPreviewModal = ({ emailHtml, emailResult, onClose }) => (
 export default function SRDetailPage() {
   const { id } = useParams();
   const { isAdmin, user } = useAuth();
-  const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [showActivityForm, setShowActivityForm] = useState(false);
   const [showCompleteModal, setShowCompleteModal] = useState(false);
