@@ -12,7 +12,6 @@ import {
 } from 'lucide-react';
 
 const STATUS_OPTIONS = ['', 'Open', 'In Progress', 'Completed', 'Cancelled'];
-const ACTIVITY_TYPES = ['', 'Installation', 'Repair', 'Maintenance', 'Training', 'Others'];
 
 const StatusBadge = ({ status }) => {
   const classes = {

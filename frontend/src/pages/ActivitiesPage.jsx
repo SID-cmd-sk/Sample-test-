@@ -2,7 +2,6 @@
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { activitiesApi, srApi } from '../api/index.js';
-import { useAuth } from '../store/AuthContext.jsx';
 import { format } from 'date-fns';
 import toast from 'react-hot-toast';
 import { Plus, Clock, AlertTriangle, Trash2, Loader2, X, RefreshCw } from 'lucide-react';
@@ -10,7 +9,6 @@ import { Plus, Clock, AlertTriangle, Trash2, Loader2, X, RefreshCw } from 'lucid
 const ACTIVITY_TYPES = ['Installation', 'Repair', 'Maintenance', 'Training', 'Follow-up', 'Remote Support', 'Others'];
 
 export default function ActivitiesPage() {
-  const { user } = useAuth();
   const queryClient = useQueryClient();
   const today = format(new Date(), 'yyyy-MM-dd');
   const [filterDate, setFilterDate] = useState(today);

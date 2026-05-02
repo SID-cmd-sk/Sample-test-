@@ -5,7 +5,7 @@ import { useAuth } from '../../store/AuthContext.jsx';
 import toast from 'react-hot-toast';
 import {
   LayoutDashboard, FileText, Activity, Send,
-  Users, User, LogOut, Menu, X, ChevronRight,
+  Users, User, LogOut, Menu, X,
   Zap
 } from 'lucide-react';
 

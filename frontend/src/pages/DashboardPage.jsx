@@ -8,8 +8,8 @@ import {
   PieChart, Pie, Cell, Legend
 } from 'recharts';
 import {
-  FileText, CheckCircle, Clock, AlertTriangle,
-  TrendingUp, Users, ArrowRight, Plus
+  FileText, CheckCircle, Clock,
+  TrendingUp, ArrowRight, Plus
 } from 'lucide-react';
 import { format } from 'date-fns';
 
@@ -20,7 +20,6 @@ const STATUS_COLORS = {
   Cancelled: '#6b7280',
 };
 
-const PIE_COLORS = ['#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#ef4444'];
 
 const StatusBadge = ({ status }) => {
   const classes = {
