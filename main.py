@@ -143,8 +143,9 @@ def main():
     app.setOrganizationName("SR Manager")
     app.setStyleSheet(APP_STYLE)
 
-    # Enable HiDPI
-    app.setAttribute(Qt.ApplicationAttribute.AA_UseHighDpiPixmaps, True)
+    # Enable HiDPI on Qt versions that still expose this attribute
+    if hasattr(Qt.ApplicationAttribute, "AA_UseHighDpiPixmaps"):
+        app.setAttribute(Qt.ApplicationAttribute.AA_UseHighDpiPixmaps, True)
 
     window = MainWindow()
     window.show()
