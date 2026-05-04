@@ -1,0 +1,12 @@
+# SR Manager Desktop App — Requirements
+# Install with: pip install -r requirements.txt
+
+# GUI Framework
+PyQt6>=6.6.0
+
+# HTTP client for Firebase REST API
+requests>=2.31.0
+
+# Firebase Admin SDK (optional — for server-side setup scripts only)
+# The desktop app uses REST API directly, not firebase-admin
+firebase-admin>=6.5.0
