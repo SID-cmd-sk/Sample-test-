@@ -15,6 +15,8 @@ from ui.login import LoginScreen
 from ui.admin_dashboard import AdminDashboard
 from ui.manager_dashboard import ManagerDashboard
 from ui.technical_dashboard import TechnicalDashboard
+from services.config_service import global_config
+from services.scheduler import daily_report_scheduler
 
 
 class MainWindow(QMainWindow):
@@ -138,6 +140,7 @@ class MainWindow(QMainWindow):
 
 
 def main():
+    global_config.load()
     app = QApplication(sys.argv)
     app.setApplicationName("SR Manager")
     app.setOrganizationName("SR Manager")
@@ -149,8 +152,10 @@ def main():
 
     window = MainWindow()
     window.show()
-
-    sys.exit(app.exec())
+    daily_report_scheduler.start()
+    exit_code = app.exec()
+    daily_report_scheduler.stop()
+    sys.exit(exit_code)
 
 
 if __name__ == "__main__":

@@ -154,10 +154,12 @@ class FirebaseClient:
         docs = res.json().get("documents", [])
         return [self._from_firestore(d) for d in docs]
 
-    def create_document(self, collection: str, data: dict):
+    def create_document(self, collection: str, data: dict, doc_id: str | None = None):
         url = f"{FIRESTORE_BASE}/{collection}"
         payload = {"fields": self._to_firestore(data)}
 
+        if doc_id:
+            url = f"{url}?documentId={doc_id}"
         res = requests.post(url, headers=self._get_headers(), json=payload)
 
         if res.status_code not in (200, 201):

@@ -19,6 +19,7 @@ from PyQt6.QtGui import QColor, QFont
 from firebase_client import firebase, FirebaseAuthError, FirebaseNetworkError
 from utils.auth import session
 from utils.helpers import format_datetime, role_badge_color, status_color, utc_now_iso, validate_email, validate_password
+from ui.admin_settings import AdminSettingsPanel
 
 
 # ── Background Workers ────────────────────────────────────────────────────────
@@ -243,10 +244,14 @@ class AdminDashboard(QWidget):
         self.nav_users_btn.clicked.connect(lambda: self._switch_tab(0))
 
         self.nav_sr_btn = QPushButton("📋  All Service Requests")
+
+        self.nav_settings_btn = QPushButton("⚙️  Settings")
+        self.nav_settings_btn.setCheckable(True)
+        self.nav_settings_btn.clicked.connect(lambda: self._switch_tab(2))
         self.nav_sr_btn.setCheckable(True)
         self.nav_sr_btn.clicked.connect(lambda: self._switch_tab(1))
 
-        for btn in [self.nav_users_btn, self.nav_sr_btn]:
+        for btn in [self.nav_users_btn, self.nav_sr_btn, self.nav_settings_btn]:
             btn.setObjectName("sidebar_nav")
             sidebar_layout.addWidget(btn)
 
@@ -282,8 +287,10 @@ class AdminDashboard(QWidget):
 
         self._build_users_tab()
         self._build_sr_tab()
+        self._build_settings_tab()
 
         self.sr_tab.setVisible(False)
+        self.settings_tab.setVisible(False)
 
         root.addWidget(self.content)
 
@@ -382,6 +389,13 @@ class AdminDashboard(QWidget):
         card._val_label = val_lbl
         return card
 
+
+    def _build_settings_tab(self):
+        self.settings_tab = QWidget()
+        layout = QVBoxLayout(self.settings_tab)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.addWidget(AdminSettingsPanel())
+        self.content_layout.addWidget(self.settings_tab)
     def _switch_tab(self, idx: int):
         self.users_tab.setVisible(idx == 0)
         self.sr_tab.setVisible(idx == 1)

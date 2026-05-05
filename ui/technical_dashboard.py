@@ -18,6 +18,8 @@ from PyQt6.QtGui import QColor, QFont
 
 from firebase_client import firebase
 from utils.auth import session
+from services.email_service import send_email
+
 from utils.helpers import (
     format_datetime, status_color, utc_now_iso,
     validate_required, truncate
@@ -386,8 +388,12 @@ class TechnicalDashboard(QWidget):
         hdr.addWidget(self.page_title)
         hdr.addStretch()
         create_btn = QPushButton("+ New SR")
+        help_btn = QPushButton("Request Help")
+        help_btn.setObjectName("btn_secondary")
+        help_btn.clicked.connect(self._request_help)
         create_btn.setObjectName("btn_primary")
         create_btn.clicked.connect(self._open_create)
+        hdr.addWidget(help_btn)
         hdr.addWidget(create_btn)
         c_lay.addLayout(hdr)
 
@@ -419,6 +425,20 @@ class TechnicalDashboard(QWidget):
 
         root.addWidget(content)
 
+
+    def _request_help(self):
+        recipients = [u.get("email") for u in self._users if u.get("role") in ("admin", "manager") and u.get("email")]
+        if not recipients:
+            QMessageBox.warning(self, "No recipients", "No admin/manager emails found.")
+            return
+        subject = f"Help request from {session.name}"
+        body = "Technical user requested assistance from dashboard."
+        try:
+            for email in recipients:
+                send_email(subject, body, email)
+            QMessageBox.information(self, "Sent", "Help request email sent successfully.")
+        except Exception as e:
+            QMessageBox.critical(self, "Email Failed", f"Could not send help request: {e}")
     def _make_stat(self, label, value, color):
         card = QFrame()
         card.setObjectName("stat_card")
